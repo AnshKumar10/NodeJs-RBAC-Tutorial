@@ -3,6 +3,8 @@ import { config } from "dotenv";
 import morgan from "morgan";
 import logger from "./config/logger.js";
 import connectToDb from "./config/db.js";
+import authRoutes from "./routes/auth.route.js";
+import errorMiddleware from "./middlewares/error.middleware.js";
 
 const app = express();
 
@@ -30,8 +32,12 @@ app.use(
 
 connectToDb();
 
+app.use("/api/auth", authRoutes);
+
+app.use(errorMiddleware);
+
 const PORT = process.env.PORT || 8000;
 
 app.listen(PORT, () => {
-  console.log("App is listening at ", PORT);
+  logger.info(`App is listening at ${PORT}`);
 });
