@@ -2,6 +2,7 @@ import express from "express";
 import { config } from "dotenv";
 import morgan from "morgan";
 import logger from "./config/logger.js";
+import connectToDb from "./config/db.js";
 
 const app = express();
 
@@ -26,6 +27,8 @@ app.use(
     },
   })
 );
+
+connectToDb();
 
 const PORT = process.env.PORT || 8000;
 
