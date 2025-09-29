@@ -4,6 +4,7 @@ import morgan from "morgan";
 import logger from "./config/logger.js";
 import connectToDb from "./config/db.js";
 import authRoutes from "./routes/auth.route.js";
+import userRoutes from "./routes/users.route.js";
 import errorMiddleware from "./middlewares/error.middleware.js";
 
 const app = express();
@@ -33,6 +34,7 @@ app.use(
 connectToDb();
 
 app.use("/api/auth", authRoutes);
+app.use("/api/users", userRoutes);
 
 app.use(errorMiddleware);
 
